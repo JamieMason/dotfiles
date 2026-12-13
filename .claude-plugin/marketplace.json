@@ -1,5 +1,5 @@
 {
-  "name": "jamiemason-dotfiles",
+  "name": "foldleft-dotfiles",
   "owner": { "name": "Jamie Mason" },
   "plugins": [{ "name": "my-messages", "source": "./claude-plugins/my-messages" }]
 }

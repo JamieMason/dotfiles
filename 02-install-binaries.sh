@@ -20,3 +20,8 @@ if [ -d "$plugin_dir/.git" ]; then
 else
   git clone https://github.com/zsh-users/zsh-syntax-highlighting.git "$plugin_dir"
 fi
+
+# Claude Code (native installer -> ~/.local/bin/claude, if missing; it self-updates)
+if [ ! -x "$HOME/.local/bin/claude" ]; then
+  curl -fsSL https://claude.ai/install.sh | bash
+fi

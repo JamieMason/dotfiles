@@ -20,3 +20,7 @@ cp ./zed/settings.json ~/.config/zed/settings.json
 rm -rf ~/cli
 mkdir -p ~/cli
 cp -R ./cli/bin ./cli/lib ~/cli/
+
+# Install Claude Code plugins from this repo's marketplace (.claude-plugin/marketplace.json)
+export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
+claude plugin marketplace add "$PWD" && claude plugin install my-messages@foldleft-dotfiles
