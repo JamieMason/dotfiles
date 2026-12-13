@@ -26,11 +26,13 @@ gl::main() {
   fi
 
   # Stream commits into fzf; see the file header for why we don't buffer first.
+  # --no-sort keeps git's newest-first order while filtering, rather than
+  # re-ranking matches by fzf's score.
   # Extra CLI args are forwarded to `git log` (e.g. `gl -n 5`, `gl --author=me`,
   # `gl v1.0..HEAD`); with none, git log defaults to HEAD as before.
   local picked
   picked=$(git::commit_rows "$@" | commits::render \
-    | ui::pick_many "git log $(colour::blue "($current)")") || true
+    | ui::pick_many "git log $(colour::blue "($current)")" --no-sort) || true
   [ -z "$picked" ] && return 0
   ui::read_items <<< "$picked"
   local -a sel=("${UI_ITEMS[@]}")

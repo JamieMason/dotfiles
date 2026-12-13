@@ -15,12 +15,15 @@ TAB=$'\t'
 # Shared flags for every picker.
 ui::_fzf() { fzf --ansi --reverse --header-first "$@"; }
 
-# ui::pick_many HEADER  < KEY<TAB>DISPLAY lines  -> selected KEYs, one per line
+# ui::pick_many HEADER [FZF_ARG...]  < KEY<TAB>DISPLAY lines  -> selected KEYs,
+# one per line. Extra args go to fzf (e.g. --no-sort to keep input order).
 ui::pick_many() {
+  local header=$1
+  shift
   ui::_fzf --multi \
     --delimiter="$TAB" --with-nth=2.. \
-    --header="$1" \
-    --bind 'ctrl-a:toggle-all' | cut -f1
+    --header="$header" \
+    --bind 'ctrl-a:toggle-all' "$@" | cut -f1
 }
 
 # ui::pick_one HEADER  < plain lines  -> the chosen line
